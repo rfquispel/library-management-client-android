@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout para registro de libros -->
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:background="?attr/colorPrimary"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:elevation="4dp">
+
+        <!-- Imagen
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="12dp"
+            android:src="@android:drawable/ic_menu_edit"
+            android:tint="#FFFFFF" />
+        -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="Registro de Libros"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="20dp"
+        android:padding="20dp">
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Campo Título -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/txtInputTitulo"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="20dp"
+                android:hint="Título"
+                app:startIconDrawable="@android:drawable/ic_menu_edit"
+                app:startIconContentDescription="Icono de libro">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtRegLibTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="sans-serif"
+                    android:inputType="textCapWords"
+                    android:textColor="#1A1A1A"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Campo Año -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/txtInputAnio"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="20dp"
+                android:hint="Año de publicación"
+                app:startIconDrawable="@android:drawable/ic_menu_today"
+                app:startIconContentDescription="Icono de calendario">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtRegLibAnio"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="sans-serif"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:textColor="#1A1A1A"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Campo Serie -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/txtInputSerie"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="20dp"
+                android:hint="Serie (Ej: ABC12345678)"
+                app:startIconDrawable="@android:drawable/ic_menu_info_details"
+                app:startIconContentDescription="Icono de etiqueta">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtRegLibSerie"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="sans-serif"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="11"
+                    android:textColor="#1A1A1A"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Selector País -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/txtInputPais"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="20dp"
+                android:hint="País"
+                app:startIconDrawable="@android:drawable/ic_menu_mylocation"
+                app:startIconContentDescription="Icono de ubicación">
+
+                <AutoCompleteTextView
+                    android:id="@+id/spnRegLibPais"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="sans-serif"
+                    android:inputType="none"
+                    android:textColor="#1A1A1A"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Selector Categoría -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/txtInputCategoria"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="32dp"
+                android:hint="Categoría"
+                app:startIconDrawable="@android:drawable/ic_menu_sort_by_size"
+                app:startIconContentDescription="Icono de categoría">
+
+                <AutoCompleteTextView
+                    android:id="@+id/spnRegLibCategoria"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="sans-serif"
+                    android:inputType="none"
+                    android:textColor="#1A1A1A"
+                    android:textSize="16sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Botón Registrar -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRegLibEnviar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:fontFamily="sans-serif"
+                android:text="Registrar"
+                android:textSize="16sp"
+                app:icon="@android:drawable/ic_menu_save"
+                android:tint="#FFFFFF"
+                app:iconTint="@android:color/white"
+                app:iconGravity="textStart"
+                android:textStyle="bold"
+                app:cornerRadius="4dp" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+    </ScrollView>
+
+</androidx.appcompat.widget.LinearLayoutCompat>
